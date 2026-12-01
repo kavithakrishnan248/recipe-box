@@ -1,8 +1,8 @@
 import { DatePipe } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import {
   Observable,
   Subject,
@@ -16,7 +16,8 @@ import {
   startWith,
   switchMap,
 } from 'rxjs';
-import { PagedResult, ProblemDetails, RecipeListItem } from '../recipe.models';
+import { toErrorMessage } from '../http-error';
+import { PagedResult, RecipeListItem } from '../recipe.models';
 import { RecipeService } from '../recipe.service';
 
 export const PAGE_SIZE = 20;
@@ -44,7 +45,7 @@ const INITIAL_QUERY: ListQuery = { search: '', page: 1 };
 
 @Component({
   selector: 'app-recipe-list',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink],
   templateUrl: './recipe-list.component.html',
   styleUrl: './recipe-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -116,20 +117,4 @@ export class RecipeListComponent {
   retry(): void {
     this.retry$.next();
   }
-}
-
-export function toErrorMessage(err: unknown): string {
-  if (err instanceof HttpErrorResponse) {
-    if (err.status === 0) {
-      return "Can't reach the API. Is it running?";
-    }
-    const problem = err.error as ProblemDetails | null;
-    if (problem && typeof problem === 'object') {
-      const message = problem.title ?? problem.detail;
-      if (message) {
-        return message;
-      }
-    }
-  }
-  return 'Something went wrong. Please try again.';
 }

@@ -24,6 +24,6 @@ npm install
 npm start
 ```
 
-Open http://localhost:4200. The dev build calls the API at http://localhost:5080/api (see `web/src/environments/environment.development.ts`), and the API's CORS settings allow that origin in Development.
+Open http://localhost:4200. Pages: the recipe list with search (`/`), a recipe's details with Edit and Delete (`/recipes/:id`), and the create and edit form (`/recipes/new`, `/recipes/:id/edit`). The dev build calls the API at http://localhost:5080/api (see `web/src/environments/environment.development.ts`), and the API's CORS settings allow that origin in Development.
 
 Run the unit tests with `npm test`.

@@ -1,4 +1,8 @@
 <section class="recipes">
+  <div class="toolbar">
+    <a class="button primary" routerLink="/recipes/new">New recipe</a>
+  </div>
+
   <label class="search">
     <span>Search recipes</span>
     <input
@@ -39,7 +43,7 @@
       <ul class="list" [class.stale]="s.status === 'loading'">
         @for (item of result.items; track item.id) {
           <li>
-            <span class="name">{{ item.name }}</span>
+            <a class="name" [routerLink]="['/recipes', item.id]">{{ item.name }}</a>
             <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'mediumDate' }}</time>
           </li>
         }

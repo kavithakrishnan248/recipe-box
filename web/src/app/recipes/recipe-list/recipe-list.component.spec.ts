@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Observable, Subscriber } from 'rxjs';
 import { PagedResult, RecipeListItem, RecipeListQuery } from '../recipe.models';
 import { RecipeService } from '../recipe.service';
@@ -72,7 +73,7 @@ describe('RecipeListComponent', () => {
     stub = new StubRecipeService();
     TestBed.configureTestingModule({
       imports: [RecipeListComponent],
-      providers: [{ provide: RecipeService, useValue: stub }],
+      providers: [provideRouter([]), { provide: RecipeService, useValue: stub }],
     });
     fixture = TestBed.createComponent(RecipeListComponent);
     el = fixture.nativeElement as HTMLElement;
@@ -92,6 +93,18 @@ describe('RecipeListComponent', () => {
     render();
     expect(text()).toContain('Pancakes');
     expect(text()).not.toContain('Loading…');
+  });
+
+  it('links each name to its detail page and offers New recipe', () => {
+    stub.last.respond(page([pancakes]));
+    render();
+
+    const link = el.querySelector<HTMLAnchorElement>('.list a.name');
+    expect(link?.textContent).toContain('Pancakes');
+    expect(link?.getAttribute('href')).toBe('/recipes/1');
+
+    const newRecipe = Array.from(el.querySelectorAll('a')).find((a) => a.textContent?.includes('New recipe'));
+    expect(newRecipe?.getAttribute('href')).toBe('/recipes/new');
   });
 
   it('debounces typing into a single request', () => {
