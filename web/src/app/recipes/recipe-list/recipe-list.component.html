@@ -1,30 +1,55 @@
-<section class="recipes">
-  <div class="toolbar">
-    <a class="button primary" routerLink="/recipes/new">New recipe</a>
+<div class="hero">
+  <img
+    ngSrc="images/sadya.jpg"
+    width="1920"
+    height="1446"
+    priority
+    sizes="100vw"
+    alt="A Kerala sadya served on a banana leaf: red rice, pappadam, banana chips, sambar, rasam, vegetable curries and payasam"
+  />
+  <div class="hero-overlay">
+    <div class="container">
+      <p class="hero-title">Recipe Box</p>
+      <p class="hero-tagline">Our family's favorite recipes</p>
+    </div>
+  </div>
+</div>
+
+<section class="recipes container page">
+  <div class="toolbar d-flex justify-content-sm-end mb-3">
+    <a class="btn btn-primary btn-lg button primary new-recipe" routerLink="/recipes/new">New recipe</a>
   </div>
 
-  <label class="search">
-    <span>Search recipes</span>
-    <input
-      type="search"
-      [formControl]="searchControl"
-      placeholder="e.g. pancakes"
-      maxlength="200"
-      autocomplete="off"
-    />
-  </label>
+  <div class="search mb-3">
+    <label class="form-label" for="recipe-search">Search recipes</label>
+    <div class="input-group input-group-lg">
+      <span class="input-group-text" aria-hidden="true">🔍</span>
+      <input
+        id="recipe-search"
+        class="form-control"
+        type="search"
+        [formControl]="searchControl"
+        placeholder="e.g. pancakes"
+        maxlength="200"
+        autocomplete="off"
+      />
+    </div>
+  </div>
 
   @let s = state();
 
   <div class="status" aria-live="polite">
     @switch (s.status) {
       @case ('loading') {
-        <p class="loading">Loading…</p>
+        <p class="loading alert alert-light d-flex align-items-center gap-2">
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          Loading…
+        </p>
       }
       @case ('error') {
-        <div class="error" role="alert">
-          <p>{{ s.message }}</p>
-          <button type="button" (click)="retry()">Retry</button>
+        <div class="error alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+          <p class="mb-0">{{ s.message }}</p>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="retry()">Retry</button>
         </div>
       }
     }
@@ -32,7 +57,7 @@
 
   @if (s.status !== 'error' && s.lastResult; as result) {
     @if (s.status === 'loaded' && result.items.length === 0) {
-      <p class="empty">
+      <p class="empty alert alert-secondary">
         @if (s.query.search) {
           No recipes match "{{ s.query.search }}".
         } @else {
@@ -40,19 +65,24 @@
         }
       </p>
     } @else {
-      <ul class="list" [class.stale]="s.status === 'loading'">
-        @for (item of result.items; track item.id) {
-          <li>
-            <a class="name" [routerLink]="['/recipes', item.id]">{{ item.name }}</a>
-            <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'mediumDate' }}</time>
-          </li>
-        }
-      </ul>
+      <div class="card overflow-hidden">
+        <ul class="list list-group list-group-flush" [class.stale]="s.status === 'loading'">
+          @for (item of result.items; track item.id) {
+            <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+              <a class="name" [routerLink]="['/recipes', item.id]">{{ item.name }}</a>
+              <time class="text-body-secondary small text-nowrap" [attr.datetime]="item.createdAt">{{
+                item.createdAt | date: 'mediumDate'
+              }}</time>
+            </li>
+          }
+        </ul>
+      </div>
 
       @if (totalPages() > 1) {
-        <nav class="pager" aria-label="Pagination">
+        <nav class="pager d-flex justify-content-center align-items-center gap-3 mt-3" aria-label="Pagination">
           <button
             type="button"
+            class="btn btn-outline-primary"
             (click)="goToPage(currentPage() - 1)"
             [disabled]="currentPage() <= 1 || s.status === 'loading'"
           >
@@ -61,6 +91,7 @@
           <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
           <button
             type="button"
+            class="btn btn-outline-primary"
             (click)="goToPage(currentPage() + 1)"
             [disabled]="currentPage() >= totalPages() || s.status === 'loading'"
           >

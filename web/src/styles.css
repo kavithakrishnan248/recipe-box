@@ -1,1 +1,200 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Recipe Box theme. Bootstrap's CSS is loaded first (angular.json), so these rules win.
+ *
+ * ── Change the look here ──────────────────────────────────────────────
+ */
+:root {
+  --rb-accent: #a0472a; /* terracotta: 6.1:1 with white text */
+  --rb-accent-rgb: 160, 71, 42; /* same colour as r, g, b (Bootstrap needs this form for links/rings) */
+  --rb-accent-hover: #87391f;
+  --rb-accent-hover-rgb: 135, 57, 31;
+  --rb-accent-soft: #f6e3d9; /* light tint for hovers */
+
+  --rb-bg: #fbf6ee; /* soft cream page background */
+  --rb-surface: #fffdf9; /* cards, navbar */
+  --rb-text: #3a2e26; /* warm dark brown */
+  --rb-muted: #6b5d52; /* secondary text: 5.8:1 on cream */
+  --rb-border: #eadfd2; /* card and list dividers */
+  --rb-border-strong: #8f7e70; /* input borders: 3.9:1 on white */
+
+  --rb-radius: 1rem; /* cards */
+  --rb-radius-control: 0.625rem; /* buttons, inputs */
+  --rb-space: 1rem; /* base spacing unit */
+  --rb-font-size: 1.0625rem; /* 17px body text */
+  --rb-font-heading: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+}
+/* ── End of theme settings ─────────────────────────────────────────── */
+
+/* Map the theme onto Bootstrap's variables. */
+:root {
+  --bs-body-bg: var(--rb-bg);
+  --bs-body-color: var(--rb-text);
+  --bs-body-font-size: var(--rb-font-size);
+  --bs-body-line-height: 1.6;
+  --bs-emphasis-color: var(--rb-text);
+  --bs-secondary-color: var(--rb-muted);
+  --bs-border-color: var(--rb-border);
+  --bs-border-radius: var(--rb-radius-control);
+  --bs-border-radius-sm: calc(var(--rb-radius-control) * 0.75);
+  --bs-border-radius-lg: calc(var(--rb-radius-control) * 1.25);
+  --bs-link-color: var(--rb-accent);
+  --bs-link-color-rgb: var(--rb-accent-rgb);
+  --bs-link-hover-color: var(--rb-accent-hover);
+  --bs-link-hover-color-rgb: var(--rb-accent-hover-rgb);
+  --bs-focus-ring-color: rgba(var(--rb-accent-rgb), 0.4);
+}
+
+h1,
+h2,
+h3,
+h4,
+.h1,
+.h2,
+.h3,
+.h4 {
+  font-family: var(--rb-font-heading);
+  color: var(--rb-text);
+}
+
+/* Buttons: Bootstrap buttons don't read --bs-primary, so set their own variables. */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--rb-accent);
+  --bs-btn-border-color: var(--rb-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rb-accent-hover);
+  --bs-btn-hover-border-color: var(--rb-accent-hover);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--rb-accent-hover);
+  --bs-btn-active-border-color: var(--rb-accent-hover);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--rb-accent);
+  --bs-btn-disabled-border-color: var(--rb-accent);
+  --bs-btn-focus-shadow-rgb: var(--rb-accent-rgb);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--rb-accent);
+  --bs-btn-border-color: var(--rb-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rb-accent);
+  --bs-btn-hover-border-color: var(--rb-accent);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--rb-accent-hover);
+  --bs-btn-active-border-color: var(--rb-accent-hover);
+  --bs-btn-disabled-color: var(--rb-accent);
+  --bs-btn-disabled-border-color: var(--rb-accent);
+  --bs-btn-focus-shadow-rgb: var(--rb-accent-rgb);
+}
+
+.btn {
+  font-weight: 600;
+}
+
+/* Cards and list groups */
+.card {
+  --bs-card-bg: var(--rb-surface);
+  --bs-card-border-color: var(--rb-border);
+  --bs-card-border-radius: var(--rb-radius);
+  --bs-card-inner-border-radius: calc(var(--rb-radius) - 1px);
+  --bs-card-spacer-x: calc(var(--rb-space) * 1.25);
+  --bs-card-spacer-y: calc(var(--rb-space) * 1.25);
+  box-shadow: 0 0.25rem 1rem rgba(58, 46, 38, 0.06);
+}
+
+.list-group {
+  --bs-list-group-bg: var(--rb-surface);
+  --bs-list-group-border-color: var(--rb-border);
+  --bs-list-group-item-padding-x: calc(var(--rb-space) * 1.25);
+  --bs-list-group-item-padding-y: calc(var(--rb-space) * 0.75);
+}
+
+/* Form controls: white fields with a border that meets 3:1 contrast. */
+.form-control,
+.input-group-text {
+  border-color: var(--rb-border-strong);
+}
+
+.form-control {
+  background-color: #fff;
+}
+
+.input-group-text {
+  background-color: var(--rb-accent-soft);
+}
+
+.form-control:focus {
+  border-color: var(--rb-accent);
+  box-shadow: 0 0 0 0.25rem rgba(var(--rb-accent-rgb), 0.35);
+}
+
+.form-label,
+legend {
+  font-weight: 600;
+}
+
+/* Visible keyboard focus everywhere (Bootstrap's faint ring alone is hard to see on cream). */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--rb-accent);
+  outline-offset: 2px;
+}
+
+/* Page container: comfortable reading width, mobile padding from .container. */
+.page {
+  max-width: 46rem;
+  padding-block: calc(var(--rb-space) * 1.5) calc(var(--rb-space) * 3);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--rb-space);
+  padding-block: 0.25rem;
+}
+
+/* Hero banner (recipe list). The image keeps its 4:3 ratio; the box crops it. */
+.hero {
+  position: relative;
+  height: clamp(11rem, 38vw, 22rem);
+  overflow: hidden;
+  background-color: var(--rb-text);
+}
+
+.hero img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: calc(var(--rb-space) * 1.25);
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 16, 8, 0.3) 0%,
+    rgba(28, 16, 8, 0.55) 45%,
+    rgba(28, 16, 8, 0.8) 100%
+  );
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--rb-font-heading);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hero-tagline {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+}

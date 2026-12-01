@@ -2,131 +2,18 @@
   display: block;
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  margin-top: 0;
-}
-
-.muted {
-  color: #666;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
-}
-
-label,
-legend {
-  font-weight: 600;
-}
-
-input,
-textarea {
-  font: inherit;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #c4c4c4;
-  border-radius: 6px;
-}
-
-textarea {
-  resize: vertical;
-}
-
-[aria-invalid='true'] {
-  border-color: #c62828;
-}
-
 .field-error {
-  margin: 0;
-  color: #a40000;
-  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
 }
 
-fieldset {
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
-  padding: 0.75rem 1rem 1rem;
-  margin: 0 0 1rem;
+textarea.form-control {
+  resize: vertical;
+  line-height: 1.7;
 }
 
-.ingredient-row {
-  display: grid;
-  grid-template-columns: 9rem 1fr auto;
-  gap: 0.5rem;
-  align-items: start;
-}
-
-.ingredient-row .field {
-  margin-bottom: 0.75rem;
-}
-
-.ingredient-row .remove {
-  margin-top: 1.6rem;
-}
-
-.form-error {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem 1rem;
-  margin-bottom: 1rem;
-  border: 1px solid #e0b4b4;
-  border-radius: 6px;
-  background: #fff6f6;
-  color: #a40000;
-}
-
-.form-error p {
-  margin: 0.25rem 0;
-}
-
-.message.error {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: #a40000;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-button {
-  font: inherit;
-  padding: 0.35rem 0.9rem;
-  cursor: pointer;
-  border: 1px solid #c4c4c4;
-  border-radius: 6px;
-  background: #fff;
-}
-
-button:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-
-button.primary {
-  background: #1f5fbf;
-  border-color: #1f5fbf;
-  color: #fff;
-}
-
-@media (max-width: 30rem) {
-  .ingredient-row {
-    grid-template-columns: 1fr;
-  }
-
+/* From sm up the row is side by side: push Remove down by one label height so it lines up with the inputs. */
+@media (min-width: 576px) {
   .ingredient-row .remove {
-    margin-top: 0;
-    justify-self: start;
+    margin-top: calc(var(--rb-font-size) * 1.6 + 0.5rem);
   }
 }

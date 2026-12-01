@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -45,7 +45,7 @@ const INITIAL_QUERY: ListQuery = { search: '', page: 1 };
 
 @Component({
   selector: 'app-recipe-list',
-  imports: [ReactiveFormsModule, DatePipe, RouterLink],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink, NgOptimizedImage],
   templateUrl: './recipe-list.component.html',
   styleUrl: './recipe-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
