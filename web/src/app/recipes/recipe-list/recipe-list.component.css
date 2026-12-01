@@ -2,44 +2,22 @@
   display: block;
 }
 
-.search {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
+/* Full-width tap target on phones, natural width from the sm breakpoint up. */
+.new-recipe {
+  width: 100%;
 }
 
-.search input {
-  font: inherit;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #c4c4c4;
-  border-radius: 6px;
+@media (min-width: 576px) {
+  .new-recipe {
+    width: auto;
+  }
 }
 
 .status {
-  min-height: 1.5rem;
-}
-
-.loading {
-  color: #666;
-  margin: 0;
-}
-
-.error {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: #a40000;
-}
-
-.empty {
-  color: #666;
+  min-height: 0.5rem;
 }
 
 .list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   transition: opacity 150ms;
 }
 
@@ -47,56 +25,13 @@
   opacity: 0.5;
 }
 
-.list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid #eee;
-}
-
-.list time {
-  color: #666;
-  white-space: nowrap;
-}
-
-.pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-button {
-  font: inherit;
-  padding: 0.35rem 0.9rem;
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: default;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1rem;
-}
-
-.button {
+.list .name {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 6px;
+  padding-block: 0.25rem; /* taller tap target */
+  font-weight: 600;
   text-decoration: none;
 }
 
-.button.primary {
-  background: #1f5fbf;
-  color: #fff;
-}
-
-.list .name {
-  color: inherit;
-  font-weight: 500;
+.list .name:hover {
+  text-decoration: underline;
 }

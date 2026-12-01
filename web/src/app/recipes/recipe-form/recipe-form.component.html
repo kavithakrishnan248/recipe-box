@@ -1,151 +1,174 @@
-<a class="back" [routerLink]="cancelLink()">← {{ isEdit() ? 'Back to recipe' : 'All recipes' }}</a>
+<div class="container page">
+  <a class="back" [routerLink]="cancelLink()">← {{ isEdit() ? 'Back to recipe' : 'All recipes' }}</a>
 
-<h2>{{ isEdit() ? 'Edit recipe' : 'New recipe' }}</h2>
+  <h2 class="mb-3">{{ isEdit() ? 'Edit recipe' : 'New recipe' }}</h2>
 
-@let s = loadState();
+  @let s = loadState();
 
-@switch (s.status) {
-  @case ('loading') {
-    <p class="muted" aria-live="polite">Loading…</p>
-  }
+  @switch (s.status) {
+    @case ('loading') {
+      <p class="muted alert alert-light d-flex align-items-center gap-2" aria-live="polite">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Loading…
+      </p>
+    }
 
-  @case ('notFound') {
-    <div class="message" role="alert">
-      <p>Recipe not found. <a routerLink="/">Back to all recipes</a></p>
-    </div>
-  }
-
-  @case ('error') {
-    <div class="message error" role="alert">
-      <p>{{ s.message }}</p>
-      <button type="button" (click)="reload()">Retry</button>
-    </div>
-  }
-
-  @case ('ready') {
-    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-      @if (formErrors().length > 0) {
-        <div class="form-error" role="alert">
-          @for (message of formErrors(); track $index) {
-            <p>{{ message }}</p>
-          }
-        </div>
-      }
-
-      @if (conflictMessage(); as message) {
-        <div class="form-error" role="alert">
-          <p>{{ message }}</p>
-          <button type="button" (click)="reload()">Reload</button>
-        </div>
-      }
-
-      @if (gone()) {
-        <div class="form-error" role="alert">
-          <p>This recipe no longer exists. <a routerLink="/">Back to all recipes</a></p>
-        </div>
-      }
-
-      @let nameError = errorFor(form.controls.name, 'Name');
-      <div class="field">
-        <label for="name">Name</label>
-        <input
-          id="name"
-          type="text"
-          formControlName="name"
-          autocomplete="off"
-          [attr.aria-invalid]="nameError ? true : null"
-          [attr.aria-describedby]="nameError ? 'name-error' : null"
-        />
-        @if (nameError) {
-          <p id="name-error" class="field-error">{{ nameError }}</p>
-        }
+    @case ('notFound') {
+      <div class="message alert alert-warning" role="alert">
+        <p class="mb-0">Recipe not found. <a class="alert-link" routerLink="/">Back to all recipes</a></p>
       </div>
+    }
 
-      <fieldset formArrayName="ingredients">
-        <legend>Ingredients</legend>
+    @case ('error') {
+      <div class="message error alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+        <p class="mb-0">{{ s.message }}</p>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="reload()">Retry</button>
+      </div>
+    }
 
-        @for (row of ingredients.controls; track row; let i = $index) {
-          @let quantityError = errorFor(row.controls.quantity, 'Quantity');
-          @let ingredientError = errorFor(row.controls.name, 'Ingredient');
-          <div class="ingredient-row" [formGroupName]="i">
-            <div class="field quantity">
-              <label [for]="'ingredient-' + i + '-quantity'">Quantity</label>
+    @case ('ready') {
+      <div class="card">
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+            @if (formErrors().length > 0) {
+              <div class="form-error alert alert-danger" role="alert">
+                @for (message of formErrors(); track $index) {
+                  <p class="mb-1">{{ message }}</p>
+                }
+              </div>
+            }
+
+            @if (conflictMessage(); as message) {
+              <div class="form-error alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+                <p class="mb-0">{{ message }}</p>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="reload()">Reload</button>
+              </div>
+            }
+
+            @if (gone()) {
+              <div class="form-error alert alert-danger" role="alert">
+                <p class="mb-0">This recipe no longer exists. <a class="alert-link" routerLink="/">Back to all recipes</a></p>
+              </div>
+            }
+
+            @let nameError = errorFor(form.controls.name, 'Name');
+            <div class="field mb-3">
+              <label class="form-label" for="name">Name</label>
               <input
-                [id]="'ingredient-' + i + '-quantity'"
-                type="text"
-                formControlName="quantity"
-                placeholder="e.g. 2 cups"
-                autocomplete="off"
-                [attr.aria-invalid]="quantityError ? true : null"
-                [attr.aria-describedby]="quantityError ? 'ingredient-' + i + '-quantity-error' : null"
-              />
-              @if (quantityError) {
-                <p [id]="'ingredient-' + i + '-quantity-error'" class="field-error">{{ quantityError }}</p>
-              }
-            </div>
-            <div class="field ingredient-name">
-              <label [for]="'ingredient-' + i + '-name'">Ingredient</label>
-              <input
-                [id]="'ingredient-' + i + '-name'"
+                id="name"
+                class="form-control"
                 type="text"
                 formControlName="name"
-                placeholder="e.g. flour"
                 autocomplete="off"
-                [attr.aria-invalid]="ingredientError ? true : null"
-                [attr.aria-describedby]="ingredientError ? 'ingredient-' + i + '-name-error' : null"
+                [class.is-invalid]="nameError"
+                [attr.aria-invalid]="nameError ? true : null"
+                [attr.aria-describedby]="nameError ? 'name-error' : null"
               />
-              @if (ingredientError) {
-                <p [id]="'ingredient-' + i + '-name-error'" class="field-error">{{ ingredientError }}</p>
+              @if (nameError) {
+                <p id="name-error" class="field-error invalid-feedback d-block">{{ nameError }}</p>
               }
             </div>
-            <button
-              type="button"
-              class="remove"
-              (click)="removeIngredient(i)"
-              [attr.aria-label]="'Remove ingredient ' + (i + 1)"
-            >
-              Remove
-            </button>
-          </div>
-        } @empty {
-          <p class="muted">No ingredients.</p>
-        }
 
-        @if (errorFor(ingredients, 'Ingredients'); as ingredientsError) {
-          <p class="field-error">{{ ingredientsError }}</p>
-        }
+            <fieldset class="border rounded-3 p-3 mb-3" formArrayName="ingredients">
+              <legend class="fs-6 fw-semibold">Ingredients</legend>
 
-        <button
-          type="button"
-          class="add"
-          (click)="addIngredient()"
-          [disabled]="ingredients.length >= limits.maxIngredients"
-        >
-          Add ingredient
-        </button>
-      </fieldset>
+              @for (row of ingredients.controls; track row; let i = $index) {
+                @let quantityError = errorFor(row.controls.quantity, 'Quantity');
+                @let ingredientError = errorFor(row.controls.name, 'Ingredient');
+                <div class="ingredient-row row g-2 align-items-start mb-3 mb-sm-2" [formGroupName]="i">
+                  <div class="field quantity col-12 col-sm-4">
+                    <label class="form-label" [for]="'ingredient-' + i + '-quantity'">Quantity</label>
+                    <input
+                      [id]="'ingredient-' + i + '-quantity'"
+                      class="form-control"
+                      type="text"
+                      formControlName="quantity"
+                      placeholder="e.g. 2 cups"
+                      autocomplete="off"
+                      [class.is-invalid]="quantityError"
+                      [attr.aria-invalid]="quantityError ? true : null"
+                      [attr.aria-describedby]="quantityError ? 'ingredient-' + i + '-quantity-error' : null"
+                    />
+                    @if (quantityError) {
+                      <p [id]="'ingredient-' + i + '-quantity-error'" class="field-error invalid-feedback d-block">
+                        {{ quantityError }}
+                      </p>
+                    }
+                  </div>
+                  <div class="field ingredient-name col-12 col-sm">
+                    <label class="form-label" [for]="'ingredient-' + i + '-name'">Ingredient</label>
+                    <input
+                      [id]="'ingredient-' + i + '-name'"
+                      class="form-control"
+                      type="text"
+                      formControlName="name"
+                      placeholder="e.g. flour"
+                      autocomplete="off"
+                      [class.is-invalid]="ingredientError"
+                      [attr.aria-invalid]="ingredientError ? true : null"
+                      [attr.aria-describedby]="ingredientError ? 'ingredient-' + i + '-name-error' : null"
+                    />
+                    @if (ingredientError) {
+                      <p [id]="'ingredient-' + i + '-name-error'" class="field-error invalid-feedback d-block">
+                        {{ ingredientError }}
+                      </p>
+                    }
+                  </div>
+                  <div class="col-12 col-sm-auto">
+                    <button
+                      type="button"
+                      class="remove btn btn-outline-secondary"
+                      (click)="removeIngredient(i)"
+                      [attr.aria-label]="'Remove ingredient ' + (i + 1)"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              } @empty {
+                <p class="muted text-body-secondary">No ingredients.</p>
+              }
 
-      @let instructionsError = errorFor(form.controls.instructions, 'Instructions');
-      <div class="field">
-        <label for="instructions">Instructions</label>
-        <textarea
-          id="instructions"
-          formControlName="instructions"
-          rows="10"
-          [attr.aria-invalid]="instructionsError ? true : null"
-          [attr.aria-describedby]="instructionsError ? 'instructions-error' : null"
-        ></textarea>
-        @if (instructionsError) {
-          <p id="instructions-error" class="field-error">{{ instructionsError }}</p>
-        }
+              @if (errorFor(ingredients, 'Ingredients'); as ingredientsError) {
+                <p class="field-error invalid-feedback d-block">{{ ingredientsError }}</p>
+              }
+
+              <button
+                type="button"
+                class="add btn btn-outline-primary btn-sm"
+                (click)="addIngredient()"
+                [disabled]="ingredients.length >= limits.maxIngredients"
+              >
+                Add ingredient
+              </button>
+            </fieldset>
+
+            @let instructionsError = errorFor(form.controls.instructions, 'Instructions');
+            <div class="field mb-4">
+              <label class="form-label" for="instructions">Instructions</label>
+              <textarea
+                id="instructions"
+                class="form-control"
+                formControlName="instructions"
+                rows="10"
+                [class.is-invalid]="instructionsError"
+                [attr.aria-invalid]="instructionsError ? true : null"
+                [attr.aria-describedby]="instructionsError ? 'instructions-error' : null"
+              ></textarea>
+              @if (instructionsError) {
+                <p id="instructions-error" class="field-error invalid-feedback d-block">{{ instructionsError }}</p>
+              }
+            </div>
+
+            <div class="actions d-grid gap-2 d-sm-flex align-items-sm-center">
+              <button type="submit" class="primary btn btn-primary btn-lg" [disabled]="form.invalid || saving()">
+                {{ saving() ? 'Saving…' : 'Save' }}
+              </button>
+              <a class="btn btn-link" [routerLink]="cancelLink()">Cancel</a>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <div class="actions">
-        <button type="submit" class="primary" [disabled]="form.invalid || saving()">
-          {{ saving() ? 'Saving…' : 'Save' }}
-        </button>
-        <a [routerLink]="cancelLink()">Cancel</a>
-      </div>
-    </form>
+    }
   }
-}
+</div>
