@@ -77,3 +77,26 @@ button {
 button:disabled {
   cursor: default;
 }
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: #1f5fbf;
+  color: #fff;
+}
+
+.list .name {
+  color: inherit;
+  font-weight: 500;
+}

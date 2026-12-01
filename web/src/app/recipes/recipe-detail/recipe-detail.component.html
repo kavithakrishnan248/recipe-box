@@ -1,0 +1,75 @@
+<a class="back" routerLink="/">← All recipes</a>
+
+@let s = state();
+
+@switch (s.status) {
+  @case ('loading') {
+    <p class="muted" aria-live="polite">Loading…</p>
+  }
+
+  @case ('notFound') {
+    <div class="message" role="alert">
+      <h2>Recipe not found</h2>
+      <p>It may have been deleted. <a routerLink="/">Back to all recipes</a></p>
+    </div>
+  }
+
+  @case ('error') {
+    <div class="message error" role="alert">
+      <p>{{ s.message }}</p>
+      <button type="button" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  @case ('loaded') {
+    @let recipe = s.recipe;
+    <article>
+      <header class="title-row">
+        <div>
+          <h2>{{ recipe.name }}</h2>
+          <p class="muted">
+            Added <time [attr.datetime]="recipe.createdAt">{{ recipe.createdAt | date: 'mediumDate' }}</time>
+          </p>
+        </div>
+        <div class="actions">
+          <a class="button" [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
+          <button type="button" class="danger" (click)="askDelete()" [disabled]="confirmingDelete() || deleting()">
+            Delete
+          </button>
+        </div>
+      </header>
+
+      @if (confirmingDelete()) {
+        <div class="confirm" role="alertdialog" aria-labelledby="confirm-text">
+          <p id="confirm-text">Delete "{{ recipe.name }}"? This can't be undone.</p>
+          <button type="button" class="danger" (click)="confirmDelete(recipe)" [disabled]="deleting()">
+            {{ deleting() ? 'Deleting…' : 'Confirm delete' }}
+          </button>
+          <button type="button" (click)="cancelDelete()" [disabled]="deleting()">Cancel</button>
+        </div>
+      }
+
+      @if (deleteError(); as message) {
+        <p class="error" role="alert">{{ message }}</p>
+      }
+
+      <section>
+        <h3>Ingredients</h3>
+        @if (recipe.ingredients.length === 0) {
+          <p class="muted">No ingredients.</p>
+        } @else {
+          <ul class="ingredients">
+            @for (ingredient of recipe.ingredients; track ingredient.id) {
+              <li><span class="quantity">{{ ingredient.quantity }}</span> {{ ingredient.name }}</li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section>
+        <h3>Instructions</h3>
+        <p class="instructions">{{ recipe.instructions }}</p>
+      </section>
+    </article>
+  }
+}
