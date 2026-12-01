@@ -1,0 +1,69 @@
+<section class="recipes">
+  <label class="search">
+    <span>Search recipes</span>
+    <input
+      type="search"
+      [formControl]="searchControl"
+      placeholder="e.g. pancakes"
+      maxlength="200"
+      autocomplete="off"
+    />
+  </label>
+
+  @let s = state();
+
+  <div class="status" aria-live="polite">
+    @switch (s.status) {
+      @case ('loading') {
+        <p class="loading">Loading…</p>
+      }
+      @case ('error') {
+        <div class="error" role="alert">
+          <p>{{ s.message }}</p>
+          <button type="button" (click)="retry()">Retry</button>
+        </div>
+      }
+    }
+  </div>
+
+  @if (s.status !== 'error' && s.lastResult; as result) {
+    @if (s.status === 'loaded' && result.items.length === 0) {
+      <p class="empty">
+        @if (s.query.search) {
+          No recipes match "{{ s.query.search }}".
+        } @else {
+          No recipes yet.
+        }
+      </p>
+    } @else {
+      <ul class="list" [class.stale]="s.status === 'loading'">
+        @for (item of result.items; track item.id) {
+          <li>
+            <span class="name">{{ item.name }}</span>
+            <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'mediumDate' }}</time>
+          </li>
+        }
+      </ul>
+
+      @if (totalPages() > 1) {
+        <nav class="pager" aria-label="Pagination">
+          <button
+            type="button"
+            (click)="goToPage(currentPage() - 1)"
+            [disabled]="currentPage() <= 1 || s.status === 'loading'"
+          >
+            Previous
+          </button>
+          <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+          <button
+            type="button"
+            (click)="goToPage(currentPage() + 1)"
+            [disabled]="currentPage() >= totalPages() || s.status === 'loading'"
+          >
+            Next
+          </button>
+        </nav>
+      }
+    }
+  }
+</section>
